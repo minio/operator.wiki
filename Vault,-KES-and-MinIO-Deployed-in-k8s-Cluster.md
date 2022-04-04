@@ -336,3 +336,4 @@ helm install --debug --namespace tenant-ns \
   --create-namespace tenant ./tenant \
   -f ~/operator/helm/tenant/values.yaml
 ```
+
