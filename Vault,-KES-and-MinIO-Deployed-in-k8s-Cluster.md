@@ -198,3 +198,48 @@ SECRET_ID=$(kubectl exec $(kubectl get pods -l app=vault  | grep -v NAME | awk '
 echo $ROLE_ID
 echo $SECRET_ID
 ```
+
+5. Provide credentials in `~/operator/examples/kustomization/tenant-kes-encryption/kes-configuration-secret.yaml`
+
+> `stringData.server-config.yaml.keys.vault.approle.id` = `ROLE_ID` and `stringData.server-config.yaml.keys.vault.approle.secret` = `SECRET_ID`
+
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: kes-configuration
+type: Opaque
+stringData:
+  server-config.yaml: |-
+    address: 0.0.0.0:7373
+    root: disabled
+    tls:
+      key: /tmp/kes/server.key
+      cert: /tmp/kes/server.crt
+    policy:
+      default-policy:
+        paths:
+        - /v1/key/create/my-minio-key
+        - /v1/key/generate/my-minio-key
+        - /v1/key/decrypt/my-minio-key
+        identities:
+        - ${MINIO_KES_IDENTITY}
+    cache:
+      expiry:
+        any: 5m0s
+        unused: 20s
+    log:
+      error: "on"
+      audit: "off"
+    keys:
+      vault:
+        endpoint: http://vault.default.svc.cluster.local:8200
+        prefix: my-minio
+        approle:
+          id: 36df6ade-1ac3-ad81-5fff-2b862d09247a
+          secret: 6213986f-ea2c-2d74-ce82-bc93bfab26d2
+          retry: 15s
+        tls: {}
+        status:
+          ping: 10s
+```
