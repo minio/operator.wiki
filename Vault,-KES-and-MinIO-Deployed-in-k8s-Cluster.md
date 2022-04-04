@@ -1,6 +1,6 @@
 Kind cluster with 4 nodes containing vault pod, kes pod and MinIO pods to explain how `spec.kes` is used in `tenant.yaml` using `Kustomize`. This is NOT a generic example that does not work, it is a WORKING example for you to understand how it works step by step. Hope you like it!
 
-### Steps
+### Steps with Kustomize
 
 1. Delete any previous cluster, create a new cluster, install operator, deploy `vault` and wait for pod to be ready
 ```sh
@@ -158,3 +158,5 @@ Key: my-minio-key
 <img width="1840" alt="Screen Shot 2022-04-01 at 10 20 49 PM" src="https://user-images.githubusercontent.com/6667358/161361956-358996fb-c852-41a7-a995-6563c26ca5f5.png">
 
 Note: This document was using `Kustomize` next related post will be using `helm`
+
+### Steps with Helm
