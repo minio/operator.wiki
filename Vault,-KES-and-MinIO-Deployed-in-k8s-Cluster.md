@@ -160,3 +160,9 @@ Key: my-minio-key
 Note: This document was using `Kustomize` next related post will be using `helm`
 
 ### Steps with Helm
+
+1. Kill any previous cluster to start clean
+
+```sh
+kind delete clusters kind
+```
