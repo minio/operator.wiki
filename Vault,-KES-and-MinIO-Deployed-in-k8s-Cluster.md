@@ -172,3 +172,14 @@ kind delete clusters kind
 ```sh
 kind create cluster --config ~/operator/testing/kind-config.yaml
 ```
+
+3. Create `Operator`, create `Vault` and then wait for `Vault` to be ready for further configuration
+
+```sh
+kubectl apply -k ~/operator/resources
+kubectl apply -f ~/operator/examples/vault/deployment.yaml
+kubectl wait --namespace default \
+	--for=condition=ready pod \
+	--selector=app=vault \
+	--timeout=120s
+```
