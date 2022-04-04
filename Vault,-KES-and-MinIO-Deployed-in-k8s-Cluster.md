@@ -243,3 +243,9 @@ stringData:
         status:
           ping: 10s
 ```
+
+6. Create the secret
+
+```sh
+kubectl apply -f ~/operator/examples/kustomization/tenant-kes-encryption/kes-configuration-secret.yaml
+```
