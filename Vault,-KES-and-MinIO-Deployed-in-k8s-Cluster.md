@@ -166,3 +166,9 @@ Note: This document was using `Kustomize` next related post will be using `helm`
 ```sh
 kind delete clusters kind
 ```
+
+2. Create new cluster
+
+```sh
+kind create cluster --config ~/operator/testing/kind-config.yaml
+```
