@@ -294,3 +294,36 @@ spec:
       fsGroup: {{ .kes.securityContext.fsGroup | int }}
   {{ end }}
 ```
+
+8. Set `values` in `~/operator/helm/tenant/values.yaml`
+
+```yaml
+    ## Define configuration for KES (stateless and distributed key-management system)
+    ## Refer https://github.com/minio/kes
+    kes:
+      enabled: true
+      image: "" # minio/kes:v0.17.6
+      replicas: 2
+      kesSecret:
+        name: kes-configuration
+      imagePullPolicy: "IfNotPresent"
+      externalCertSecret: null
+      clientCertSecret: null
+      ## Key name to be created on the KMS, default is "my-minio-key"
+      keyName: ""
+      resources: { }
+      nodeSelector: { }
+      affinity:
+        nodeAffinity: { }
+        podAffinity: { }
+        podAntiAffinity: { }
+      tolerations: [ ]
+      annotations: { }
+      labels: { }
+      serviceAccountName: ""
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+```
