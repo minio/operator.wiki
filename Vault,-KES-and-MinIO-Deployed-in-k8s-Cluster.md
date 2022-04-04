@@ -327,3 +327,12 @@ spec:
         runAsNonRoot: true
         fsGroup: 1000
 ```
+
+9. Install the tenant with helm
+
+```sh
+cd ~/operator/helm
+helm install --debug --namespace tenant-ns \
+  --create-namespace tenant ./tenant \
+  -f ~/operator/helm/tenant/values.yaml
+```
