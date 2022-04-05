@@ -156,6 +156,13 @@ mc admin service restart myminio --insecure
 13. Enable Kafka bucket notification using MinIO client
 
 ```sh
+mc mb myminio/images --insecure
+mc event add  myminio/images arn:minio:sqs::1:kafka --suffix .jpg --insecure
+mc event list myminio/images --insecure
+```
+> You should see:
+
+```sh
 $ mc mb myminio/images --insecure
 Bucket created successfully `myminio/images`.
 $ mc event add  myminio/images arn:minio:sqs::1:kafka --suffix .jpg --insecure
