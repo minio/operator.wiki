@@ -111,10 +111,15 @@ kubectl apply -k ~/operator/resources
 kubectl apply -k ~/operator/examples/kustomization/tenant-lite
 ```
 
-9. Forward `MinIO` port and add alias (Wait until `MinIO` pods are ready):
+9. Forward `MinIO` port (Wait for `MinIO` pods to be ready):
 
 ```sh
 kubectl port-forward storage-lite-pool-0-0 -n tenant-lite 9000
+```
+
+10.  Add `MinIO` alias:
+
+```sh
 mc alias set myminio https://localhost:9000 minio minio123 --insecure
 ```
 
@@ -125,7 +130,7 @@ $ mc alias set myminio https://localhost:9000 minio minio123 --insecure
 Added `myminio` successfully.
 ```
 
-10. Add Kafka endpoint to `MinIO`
+11. Add Kafka endpoint to `MinIO`
 
 ```sh
 mc admin config set myminio notify_kafka:1 tls_skip_verify="off"  \
@@ -142,13 +147,13 @@ Successfully applied new settings.
 Please restart your server 'mc admin service restart myminio'.
 ```
 
-11. Restart `MinIO`:
+12. Restart `MinIO`:
 
 ```sh
 mc admin service restart myminio --insecure
 ```
 
-12. Enable Kafka bucket notification using MinIO client
+13. Enable Kafka bucket notification using MinIO client
 
 ```sh
 $ mc mb myminio/images --insecure
@@ -159,13 +164,13 @@ $ mc event list myminio/images --insecure
 arn:minio:sqs::1:kafka   s3:ObjectCreated:*,s3:ObjectRemoved:*,s3:ObjectAccessed:*   Filter: suffix=".jpg"
 ```
 
-13. Upload/copy image to folder created
+14. Upload/copy image to folder created
 
 ```sh
 mc cp rose.jpg myminio/images --insecure
 ```
 
-14. As a result, the `consumer` from step 7 above will print the event:
+15. As a result, the `consumer` from step 7 above will print the event:
 ```sh
 {
   "EventName": "s3:ObjectCreated:Put",
