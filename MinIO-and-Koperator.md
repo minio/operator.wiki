@@ -412,3 +412,8 @@ message3
 13. Then wait until it is installed:
 
 ![image](https://user-images.githubusercontent.com/6667358/162336991-2c2b8ae2-73e9-4584-86f4-959aff0b337f.png)
+
+> You should see this when done:
+
+![image](https://user-images.githubusercontent.com/6667358/162337098-c0139e58-8aa3-491f-b95c-9a4c3fbcab74.png)
+
