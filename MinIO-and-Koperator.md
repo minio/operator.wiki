@@ -256,6 +256,37 @@ crc start
 > You should see:
 
 ```sh
+INFO Checking if running as non-root              
+INFO Checking if crc-admin-helper executable is cached 
+INFO Checking for obsolete admin-helper executable 
+INFO Checking if running on a supported CPU architecture 
+INFO Checking minimum RAM requirements            
+INFO Checking if running emulated on a M1 CPU     
+INFO Checking if HyperKit is installed            
+INFO Checking if qcow-tool is installed           
+INFO Checking if crc-driver-hyperkit is installed 
+INFO Starting CodeReady Containers VM for OpenShift 4.7.18... 
+INFO CodeReady Containers instance is running with IP 127.0.0.1 
+INFO CodeReady Containers VM is running           
+INFO Check internal and public DNS query...       
+INFO Check DNS query from host...                 
+INFO Verifying validity of the kubelet certificates... 
+INFO Starting OpenShift kubelet service           
+INFO Waiting for kube-apiserver availability... [takes around 2min] 
+INFO Starting OpenShift cluster... [waiting for the cluster to stabilize] 
+INFO 2 operators are progressing: authentication, operator-lifecycle-manager-packageserver 
+INFO 4 operators are progressing: authentication, marketplace, network, operator-lifecycle-manager-packageserver 
+INFO Operator authentication is progressing       
+INFO 2 operators are progressing: authentication, network 
+INFO Operator console is progressing              
+INFO 2 operators are progressing: kube-scheduler, network 
+INFO 2 operators are progressing: kube-scheduler, network 
+INFO Operator kube-scheduler is progressing       
+INFO Operator kube-scheduler is progressing       
+INFO All operators are available. Ensuring stability... 
+INFO Operators are stable (2/3)...                
+INFO Operators are stable (3/3)...                
+INFO Adding crc-admin and crc-developer contexts to kubeconfig... 
 Started the OpenShift cluster.
 
 The server is accessible via web console at:
