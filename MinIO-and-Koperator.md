@@ -273,3 +273,6 @@ Use the 'oc' command line interface:
 
 2. Install `cert-manager`:
 
+```sh
+kubectl create -f https://github.com/jetstack/cert-manager/releases/download/v1.6.2/cert-manager.yaml
+```
