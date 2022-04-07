@@ -310,3 +310,20 @@ Use the 'oc' command line interface:
 ```sh
 kubectl create -f https://github.com/jetstack/cert-manager/releases/download/v1.6.2/cert-manager.yaml
 ```
+
+3. Install `Zookeeper`:
+
+```sh
+helm repo add pravega https://charts.pravega.io
+helm repo update
+helm install zookeeper-operator --namespace=zookeeper --create-namespace pravega/zookeeper-operator
+kubectl create --namespace zookeeper -f - <<EOF
+apiVersion: zookeeper.pravega.io/v1beta1
+kind: ZookeeperCluster
+metadata:
+    name: zookeeper
+    namespace: zookeeper
+spec:
+    replicas: 1
+EOF
+```
