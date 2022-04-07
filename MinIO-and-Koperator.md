@@ -250,7 +250,7 @@ Steps:
 crc delete
 crc cleanup
 crc setup
-crc start --log-level debug
+crc start
 ```
 
 > You should see:
