@@ -237,3 +237,15 @@ mc cp rose.jpg myminio/images --insecure
 ```
 
 ### Using `OpenShift`
+
+Please make sure to use `x86` architecture and follow steps from `RedHat` video below or similar:
+
+https://www.youtube.com/watch?v=fYVioaEx2HY
+
+Steps:
+
+1. Start cluster with CodeReady Containers:
+
+```sh
+crc start
+```
