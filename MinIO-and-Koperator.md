@@ -374,6 +374,17 @@ kubectl wait kafka/my-cluster --for=condition=Ready --timeout=300s -n kafka
 kubectl -n kafka run kafka-producer -ti --image=quay.io/strimzi/kafka:0.28.0-kafka-3.1.0 --rm=true --restart=Never -- bin/kafka-console-producer.sh --broker-list my-cluster-kafka-bootstrap:9092 --topic my-topic
 ```
 
+> You can send messages, one message per line
+
+```sh
+$ kubectl -n kafka run kafka-producer -ti --image=quay.io/strimzi/kafka:0.28.0-kafka-3.1.0 --rm=true --restart=Never -- bin/kafka-console-producer.sh --broker-list my-cluster-kafka-bootstrap:9092 --topic my-topic
+If you don't see a command prompt, try pressing enter.
+>message1
+>message2
+>message3
+>
+```
+
 11. Run consumer to read messages:
 
 ```sh
