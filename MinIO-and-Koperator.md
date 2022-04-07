@@ -408,3 +408,7 @@ message3
 12. Install `MinIO` Operator as noted in [Installing from OperatorHub](https://catalog.redhat.com/software/operators/detail/60945b58d3f6d18cdbac26fe#deploy-instructions)
 
 ![image](https://user-images.githubusercontent.com/6667358/162336882-eec1de0d-ec94-4ca1-81bb-ce54816746d5.png)
+
+13. Then wait until it is installed:
+
+![image](https://user-images.githubusercontent.com/6667358/162336991-2c2b8ae2-73e9-4584-86f4-959aff0b337f.png)
