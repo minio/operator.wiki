@@ -270,3 +270,6 @@ Use the 'oc' command line interface:
   $ eval $(crc oc-env)
   $ oc login -u developer https://api.crc.testing:6443
 ```
+
+2. Install `cert-manager`:
+
