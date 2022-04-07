@@ -242,6 +242,10 @@ Please make sure to use `x86` architecture and follow steps from `RedHat` video 
 
 https://www.youtube.com/watch?v=fYVioaEx2HY
 
+Kafka Operator comes from:
+
+https://strimzi.io/quickstarts/
+
 Steps:
 
 1. Start cluster with CodeReady Containers:
@@ -327,3 +331,53 @@ spec:
     replicas: 1
 EOF
 ```
+
+4. Create the `kafka` namespace:
+
+```sh
+kubectl create namespace kafka
+```
+
+5. Install needed CRDs:
+
+```sh
+kubectl create -f 'https://strimzi.io/install/latest?namespace=kafka' -n kafka
+```
+
+6. Follow the deployment:
+
+```sh
+kubectl get pod -n kafka --watch
+```
+
+7. Follow the operator's logs:
+
+```sh
+kubectl logs deployment/strimzi-cluster-operator -n kafka -f
+```
+
+8. Apply the `Kafka` Cluster CR file
+
+```sh
+kubectl apply -f https://strimzi.io/examples/latest/kafka/kafka-persistent-single.yaml -n kafka 
+```
+
+9. Wait on pods:
+
+```sh
+kubectl wait kafka/my-cluster --for=condition=Ready --timeout=300s -n kafka 
+```
+
+10. Run producer to send messages:
+
+```sh
+kubectl -n kafka run kafka-producer -ti --image=quay.io/strimzi/kafka:0.28.0-kafka-3.1.0 --rm=true --restart=Never -- bin/kafka-console-producer.sh --broker-list my-cluster-kafka-bootstrap:9092 --topic my-topic
+```
+
+11. Run consumer to read messages:
+
+```sh
+kubectl -n kafka run kafka-consumer -ti --image=quay.io/strimzi/kafka:0.28.0-kafka-3.1.0 --rm=true --restart=Never -- bin/kafka-console-consumer.sh --bootstrap-server my-cluster-kafka-bootstrap:9092 --topic my-topic --from-beginning
+```
+
+12. Install `MinIO` Operator as noted in [Installing from OperatorHub](https://catalog.redhat.com/software/operators/detail/60945b58d3f6d18cdbac26fe#deploy-instructions)
