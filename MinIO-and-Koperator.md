@@ -7,6 +7,8 @@ Documentation based on:
 * https://banzaicloud.com/docs/supertubes/kafka-operator/test/
 * https://docs.min.io/docs/minio-bucket-notification-guide.html
 
+### Using `minikube`
+
 1. Start cluster, making sure enough space is allowed (minimum 6 vCPU and 10 GB RAM):
 
 <img width="1840" alt="Screen Shot 2022-04-04 at 8 03 27 PM" src="https://user-images.githubusercontent.com/6667358/161652992-0926a82d-d34a-46fe-900d-01d198313f80.png">
@@ -233,3 +235,5 @@ mc cp rose.jpg myminio/images --insecure
   ]
 }
 ```
+
+### Using `OpenShift`
