@@ -247,7 +247,10 @@ Steps:
 1. Start cluster with CodeReady Containers:
 
 ```sh
-crc start
+crc delete
+crc cleanup
+crc setup
+crc start --log-level debug
 ```
 
 > You should see:
