@@ -164,10 +164,14 @@ yarn build
 yarn run start
 ```
 
-5. Login with `any password` in the UI on port 5005 (Because of the proxy you can use any password only here):
+5. Login with via `SSO` method:
 
-<img width="1840" alt="Screen Shot 2022-04-08 at 2 48 05 PM" src="https://user-images.githubusercontent.com/6667358/162503019-d911eecb-62ea-45d8-b7f2-fe33a5736371.png">
+<img width="1840" alt="Screen Shot 2022-04-08 at 3 05 33 PM" src="https://user-images.githubusercontent.com/6667358/162508177-87b8550f-e00c-4eb6-9c7b-a53437c7664f.png">
 
-> You should see:
+> You should see below after clicking in the button or some similar page depending on the `IDP` selected (For Employee's credentials ask Lenin):
+
+<img width="1798" alt="Screen Shot 2022-04-08 at 3 06 41 PM" src="https://user-images.githubusercontent.com/6667358/162508405-281148eb-d753-40e5-a3ac-a31fa995b8d0.png">
+
+> Then you should see the Operator Page
 
 <img width="1840" alt="Screen Shot 2022-04-08 at 2 48 19 PM" src="https://user-images.githubusercontent.com/6667358/162503050-4192405d-1696-4478-820f-1618b72f0547.png">
