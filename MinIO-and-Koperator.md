@@ -441,3 +441,7 @@ Tenant 'minio-tenant-1' created in 'minio-tenant-1' Namespace
 | Console     | minio-tenant-1-console | minio-tenant-1 | ClusterIP    | 9443         |
 +-------------+------------------------+----------------+--------------+--------------+
 ```
+
+15. Make sure `PVC` are bound and that `PV` is part of your node to avoid any `NodeAffinity` issue:
+
+![image](https://user-images.githubusercontent.com/6667358/162344763-6e17ffae-3be7-4e7b-bfa5-cf35bd9eec66.png)
