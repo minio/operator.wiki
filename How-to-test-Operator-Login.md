@@ -40,6 +40,7 @@ kubectl apply -k ~/operator/examples/kustomization/tenant-tiny
 
 ```sh
 kubectl proxy
+```
 
 ```
                                                                   Your host
