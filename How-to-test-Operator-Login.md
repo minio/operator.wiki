@@ -65,6 +65,14 @@ kubectl proxy
     |                  +----------------------------+  |     |                 |
     +--------------------------------------------------+     +-----------------+
 ```
+
+3. To open React Page in port 5005 for JS Debug:
+
+```sh
+cd ~/console/portal-ui
+yarn install
+yarn build
+yarn run start
 ```
 
 
