@@ -19,6 +19,11 @@ echo $SA_TOKEN
 
 3. Go to http://localhost:9090/ and login with above JWT
 
+<img width="1840" alt="Screen Shot 2022-04-08 at 1 48 19 PM" src="https://user-images.githubusercontent.com/6667358/162494813-a5577a56-957a-4ce7-b0e2-9e56b5c1ae7f.png">
+
+> As a result you will see:
+
+<img width="1840" alt="Screen Shot 2022-04-08 at 1 48 58 PM" src="https://user-images.githubusercontent.com/6667358/162494891-9c449853-2153-4278-974b-62bddb19e4cd.png">
 
 
 ## With SSO
