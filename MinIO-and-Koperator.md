@@ -417,3 +417,23 @@ message3
 
 ![image](https://user-images.githubusercontent.com/6667358/162337098-c0139e58-8aa3-491f-b95c-9a4c3fbcab74.png)
 
+14. Installed `Tenant`:
+
+```sh
+$ oc minio tenant create minio-tenant-1 \
+   --servers 1               \
+   --volumes 4              \
+   --capacity 1Gi             \
+   --namespace minio-tenant-1       \
+   --storage-class local-storage    \
+Tenant ‘minio-tenant-1’ created in ‘minio-tenant-1’ Namespace
+ Username: admin
+ Password: 7ca988c1-2963-4729-9084-4230723fb51b
+ Note: Copy the credentials to a secure location. MinIO will not display these again.
++-------------+------------------------+----------------+--------------+--------------+
+| APPLICATION | SERVICE NAME      | NAMESPACE   | SERVICE TYPE | SERVICE PORT |
++-------------+------------------------+----------------+--------------+--------------+
+| MinIO    | minio         | minio-tenant-1 | ClusterIP  | 443     |
+| Console   | minio-tenant-1-console | minio-tenant-1 | ClusterIP  | 9443     |
++-------------+------------------------+----------------+--------------+--------------+
+```
