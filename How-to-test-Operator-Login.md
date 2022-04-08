@@ -1,4 +1,4 @@
-## No SSO
+## No SSO - As end user
 
 1. Deploy the pods
 
@@ -24,6 +24,48 @@ echo $SA_TOKEN
 > As a result you will see:
 
 <img width="1840" alt="Screen Shot 2022-04-08 at 1 48 58 PM" src="https://user-images.githubusercontent.com/6667358/162494891-9c449853-2153-4278-974b-62bddb19e4cd.png">
+
+## No SSO as Front End Engineer in Port 5005
+
+1. Deploy all pods in a cluster:
+
+```sh
+kind delete cluster
+kind create cluster --config /Users/cniackz/operator/testing/kind-config.yaml
+kubectl apply -k /Users/cniackz/operator/resources
+kubectl apply -k "/Users/cniackz/operator/examples/kustomization/tenant-tiny"
+```
+
+2. Proxy to get access to internal API
+
+```sh
+kubectl proxy
+
+```
+                                                                  Your host
+    +--------------------------------------------------+     +-----------------+
+    |                                                  |     |                 |
+    | k8s     +----------------------------------------+-----+--8001--+        |
+    |         |                                        |     |        |        |
+    |  +------+---+        +---------------------+     |     |        |        |
+    |  | k8s  |   |        | MINIO NAMESPACE     |     |     |        |        |
+    |  | API      |        |                     |     |     |        |        |
+    |  |          |        |   +------------+    |     |     |  +------------+ |
+    |  +----------+        |   | OPERATOR   |    |     |     |  | OPERATOR   | |
+    |                      |   +------------+    |     |     |  +------------+ | 
+    |                      |   +------------+    |     |     |  +------------+ |
+    |                      |   | O-CONSOLE  |    |     |     |  | O-CONSOLE  | |
+    |                      |   +------------+    |     |     |  +------------+ |
+    |                      +---------------------+     |     |                 |
+    |                                                  |     |                 |
+    |                  +----------------------------+  |     |                 |
+    |                  | TENANT NAMESPACE           |  |     |                 |
+    |                  |                            |  |     |                 |
+    |                  |                            |  |     |                 |
+    |                  +----------------------------+  |     |                 |
+    +--------------------------------------------------+     +-----------------+
+```
+```
 
 
 ## With SSO
