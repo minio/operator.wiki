@@ -91,3 +91,83 @@ yarn run start
 
 <img width="1840" alt="Screen Shot 2022-04-08 at 2 48 19 PM" src="https://user-images.githubusercontent.com/6667358/162503050-4192405d-1696-4478-820f-1618b72f0547.png">
 
+## With SSO as Front End Engineer in Port `5005`
+
+1. Deploy all pods in a cluster:
+
+```sh
+kind delete cluster
+kind create cluster --config ~/operator/testing/kind-config.yaml
+kubectl apply -k ~/operator/resources
+kubectl apply -k ~/operator/examples/kustomization/tenant-tiny
+```
+
+2. Proxy to get access to internal API
+
+```sh
+kubectl proxy
+```
+
+```
+                                                                  Your host
+    +--------------------------------------------------+     +-----------------+
+    |                                                  |     |                 |
+    | k8s     +----------------------------------------+-----+--8001--+        |
+    |         |                                        |     |        |        |
+    |  +------+---+        +---------------------+     |     |        |        |
+    |  | k8s  |   |        | MINIO NAMESPACE     |     |     |        |        |
+    |  | API      |        |                     |     |     |        |        |
+    |  |          |        |   +------------+    |     |     |  +------------+ |
+    |  +----------+        |   | OPERATOR   |    |     |     |  | OPERATOR   | |
+    |                      |   +------------+    |     |     |  +------------+ | 
+    |                      |   +------------+    |     |     |  +------------+ |
+    |                      |   | O-CONSOLE  |    |     |     |  | O-CONSOLE  | |
+    |                      |   +------------+    |     |     |  +------------+ |
+    |                      +---------------------+     |     |                 |
+    |                                                  |     |                 |
+    |                  +----------------------------+  |     |                 |
+    |                  | TENANT NAMESPACE           |  |     |                 |
+    |                  |                            |  |     |                 |
+    |                  |                            |  |     |                 |
+    |                  +----------------------------+  |     |                 |
+    +--------------------------------------------------+     +-----------------+
+```
+3. To run console server in operator mode with `Single Sign On` enabled:
+
+> As `MinIO` Employee, you can get `Auth 0` from Lenin at our Google Drive document.
+
+```sh
+export CONSOLE_ACCESS_KEY=YOURCONSOLEACCESS
+export CONSOLE_SECRET_KEY=YOURCONSOLESECRET
+export CONSOLE_HMAC_JWT_SECRET=YOURJWTSIGNINGSECRET
+export CONSOLE_PBKDF_PASSPHRASE=SECRET
+export CONSOLE_PBKDF_SALT=SECRET
+export CONSOLE_M3_HOSTNAME=http://localhost:8787
+export CONSOLE_HOSTNAME=0.0.0.0
+export CONSOLE_IDP_URL=https://<some-url>/.well-known/openid-configuration
+export CONSOLE_IDP_CLIENT_ID=<the-id>
+export CONSOLE_IDP_SECRET=<the-secret>
+export CONSOLE_IDP_CALLBACK=http://localhost:5005/oauth_callback
+export CONSOLE_OPERATOR_SA_TOKEN=<JWT>
+export CGO_ENABLED=0
+cd ~/console
+make install
+~/go/bin/console operator
+```
+
+4. To open React Page in port 5005 for JS Debug:
+
+```sh
+cd ~/console/portal-ui
+yarn install
+yarn build
+yarn run start
+```
+
+5. Login with `any password` in the UI on port 5005 (Because of the proxy you can use any password only here):
+
+<img width="1840" alt="Screen Shot 2022-04-08 at 2 48 05 PM" src="https://user-images.githubusercontent.com/6667358/162503019-d911eecb-62ea-45d8-b7f2-fe33a5736371.png">
+
+> You should see:
+
+<img width="1840" alt="Screen Shot 2022-04-08 at 2 48 19 PM" src="https://user-images.githubusercontent.com/6667358/162503050-4192405d-1696-4478-820f-1618b72f0547.png">
