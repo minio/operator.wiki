@@ -91,6 +91,3 @@ yarn run start
 
 <img width="1840" alt="Screen Shot 2022-04-08 at 2 48 19 PM" src="https://user-images.githubusercontent.com/6667358/162503050-4192405d-1696-4478-820f-1618b72f0547.png">
 
-## With SSO
-
-To be written
