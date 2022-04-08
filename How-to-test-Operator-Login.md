@@ -66,8 +66,15 @@ kubectl proxy
     |                  +----------------------------+  |     |                 |
     +--------------------------------------------------+     +-----------------+
 ```
+3. To run console server in operator mode:
 
-3. To open React Page in port 5005 for JS Debug:
+```sh
+cd ~/console
+make install
+~/go/bin/console operator
+```
+
+4. To open React Page in port 5005 for JS Debug:
 
 ```sh
 cd ~/console/portal-ui
