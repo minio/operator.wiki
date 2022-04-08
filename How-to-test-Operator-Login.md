@@ -83,6 +83,13 @@ yarn build
 yarn run start
 ```
 
+5. Login with `any password` in the UI on port 5005 (Because of the proxy you can use any password only here):
+
+<img width="1840" alt="Screen Shot 2022-04-08 at 2 48 05 PM" src="https://user-images.githubusercontent.com/6667358/162503019-d911eecb-62ea-45d8-b7f2-fe33a5736371.png">
+
+> You should see:
+
+<img width="1840" alt="Screen Shot 2022-04-08 at 2 48 19 PM" src="https://user-images.githubusercontent.com/6667358/162503050-4192405d-1696-4478-820f-1618b72f0547.png">
 
 ## With SSO
 
