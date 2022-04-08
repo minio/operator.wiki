@@ -31,9 +31,9 @@ echo $SA_TOKEN
 
 ```sh
 kind delete cluster
-kind create cluster --config /Users/cniackz/operator/testing/kind-config.yaml
-kubectl apply -k /Users/cniackz/operator/resources
-kubectl apply -k "/Users/cniackz/operator/examples/kustomization/tenant-tiny"
+kind create cluster --config ~/operator/testing/kind-config.yaml
+kubectl apply -k ~/operator/resources
+kubectl apply -k ~/operator/examples/kustomization/tenant-tiny
 ```
 
 2. Proxy to get access to internal API
