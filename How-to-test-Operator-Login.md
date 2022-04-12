@@ -137,11 +137,11 @@ kubectl proxy
 > As `MinIO` Employee, you can get `Auth 0` from Lenin at our Google Drive document.
 
 ```sh
-export CONSOLE_ACCESS_KEY=YOURCONSOLEACCESS
-export CONSOLE_SECRET_KEY=YOURCONSOLESECRET
-export CONSOLE_HMAC_JWT_SECRET=YOURJWTSIGNINGSECRET
-export CONSOLE_PBKDF_PASSPHRASE=SECRET
-export CONSOLE_PBKDF_SALT=SECRET
+export CONSOLE_ACCESS_KEY=<some-value>
+export CONSOLE_SECRET_KEY=<some-value>
+export CONSOLE_HMAC_JWT_SECRET=<some-value>
+export CONSOLE_PBKDF_PASSPHRASE=<some-value>
+export CONSOLE_PBKDF_SALT=<some-value>
 export CONSOLE_M3_HOSTNAME=http://localhost:8787
 export CONSOLE_HOSTNAME=0.0.0.0
 export CONSOLE_IDP_URL=https://<some-url>/.well-known/openid-configuration
