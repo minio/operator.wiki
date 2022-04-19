@@ -74,6 +74,8 @@ EOF
 
 6. Produce messages in window 1:
 
+> Requested update in Banzai documentation for this to work, more detail in [bootstrap-server is not a recognized option](https://github.com/banzaicloud/koperator-docs/pull/60)
+
 ```sh
 kubectl -n kafka run kafka-producer -it --image=banzaicloud/kafka:2.13-2.4.0 --rm=true --restart=Never -- /opt/kafka/bin/kafka-console-producer.sh --broker-list kafka-headless:29092 --topic my-topic
 ```
