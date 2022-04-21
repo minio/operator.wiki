@@ -17,111 +17,26 @@ Documentation based on:
 minikube stop
 minikube delete
 minikube start --memory=10240
-``` 
-
-2. Install `cert-manager`:
-
-```sh
-kubectl create -f https://github.com/jetstack/cert-manager/releases/download/v1.6.2/cert-manager.yaml
 ```
+ 
+2. Install Koperator following documentation at: https://banzaicloud.com/docs/supertubes/kafka-operator/install-kafka-operator/
 
-3. Install `Zookeeper`:
+3. Test your Kafka following documentation at: https://banzaicloud.com/docs/supertubes/kafka-operator/test/
 
-```sh
-helm repo add pravega https://charts.pravega.io
-helm repo update
-helm install zookeeper-operator --namespace=zookeeper --create-namespace pravega/zookeeper-operator
-kubectl create --namespace zookeeper -f - <<EOF
-apiVersion: zookeeper.pravega.io/v1beta1
-kind: ZookeeperCluster
-metadata:
-    name: zookeeper
-    namespace: zookeeper
-spec:
-    replicas: 1
-EOF
-```
-
-4. Install `Koperator` with `Helm`:
-
-```sh
-kubectl create --validate=false -f https://github.com/banzaicloud/koperator/releases/download/v0.21.0/kafka-operator.crds.yaml
-helm repo add banzaicloud-stable https://kubernetes-charts.banzaicloud.com/
-helm repo update
-helm install kafka-operator --namespace=kafka --create-namespace banzaicloud-stable/kafka-operator
-kubectl create -n kafka -f https://raw.githubusercontent.com/banzaicloud/koperator/master/config/samples/simplekafkacluster.yaml
-```
-
-5. Create topic (wait until kafka pods are ready):
-
-```sh
-cat << EOF | kubectl apply -n kafka -f -
-apiVersion: kafka.banzaicloud.io/v1alpha1
-kind: KafkaTopic
-metadata:
-    name: my-topic
-spec:
-    clusterRef:
-        name: kafka
-    name: my-topic
-    partitions: 1
-    replicationFactor: 1
-    config:
-        "retention.ms": "604800000"
-        "cleanup.policy": "delete"
-EOF
-```
-
-6. Produce messages in window 1:
-
-> Requested update in Banzai documentation for this to work, more detail in [bootstrap-server is not a recognized option](https://github.com/banzaicloud/koperator-docs/pull/60)
-
-```sh
-kubectl -n kafka run kafka-producer -it --image=banzaicloud/kafka:2.13-2.4.0 --rm=true --restart=Never -- /opt/kafka/bin/kafka-console-producer.sh --broker-list kafka-headless:29092 --topic my-topic
-```
-
-> You should see:
-
-```sh
-$ kubectl -n kafka run kafka-producer -it --image=banzaicloud/kafka:2.13-2.4.0 --rm=true --restart=Never -- /opt/kafka/bin/kafka-console-producer.sh --broker-list kafka-headless:29092 --topic my-topic
-If you don't see a command prompt, try pressing enter.
->event1
->event2
->event3
->
-```
-
-7. Consume messages in window 2:
-
-```sh
-kubectl -n kafka run kafka-consumer -it --image=banzaicloud/kafka:2.13-2.4.0 --rm=true --restart=Never -- /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka-headless:29092 --topic my-topic --from-beginning
-```
-
-> You should see:
-
-```sh
-$ kubectl -n kafka run kafka-consumer -it --image=banzaicloud/kafka:2.13-2.4.0 --rm=true --restart=Never -- /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka-headless:29092 --topic my-topic --from-beginning
-If you don't see a command prompt, try pressing enter.
-
-event1
-event2
-event3
-```
-
-8. Install `MinIO Operator` and `MinIO Tenant`:
+4. Install `MinIO Operator` and `MinIO Tenant`:
 
 ```sh
 kubectl apply -k ~/operator/resources
 kubectl apply -k ~/operator/examples/kustomization/tenant-lite
 ```
 
-9. Forward `MinIO` port (Wait for `MinIO` pods to be ready):
+5. Forward `MinIO` port (Wait for `MinIO` pods to be ready):
 
 ```sh
 kubectl port-forward storage-lite-pool-0-0 -n tenant-lite 9000
 ```
 
-10.  Add `MinIO` alias:
+6.  Add `MinIO` alias:
 
 ```sh
 mc alias set myminio https://localhost:9000 minio minio123 --insecure
@@ -134,7 +49,7 @@ $ mc alias set myminio https://localhost:9000 minio minio123 --insecure
 Added `myminio` successfully.
 ```
 
-11. Add Kafka endpoint to `MinIO`
+7. Add Kafka endpoint to `MinIO`
 
 ```sh
 mc admin config set myminio notify_kafka:1 tls_skip_verify="off"  \
@@ -151,13 +66,13 @@ Successfully applied new settings.
 Please restart your server 'mc admin service restart myminio'.
 ```
 
-12. Restart `MinIO`:
+8. Restart `MinIO`:
 
 ```sh
 mc admin service restart myminio --insecure
 ```
 
-13. Enable Kafka bucket notification using MinIO client
+9. Enable Kafka bucket notification using MinIO client
 
 ```sh
 mc mb myminio/images --insecure
@@ -175,13 +90,13 @@ $ mc event list myminio/images --insecure
 arn:minio:sqs::1:kafka   s3:ObjectCreated:*,s3:ObjectRemoved:*,s3:ObjectAccessed:*   Filter: suffix=".jpg"
 ```
 
-14. Upload/copy image to folder created
+10. Upload/copy image to folder created
 
 ```sh
 mc cp rose.jpg myminio/images --insecure
 ```
 
-15. As a result, the `consumer` from step 7 above will print the event:
+11. As a result, the `consumer` from step 7 above will print the event:
 ```sh
 {
   "EventName": "s3:ObjectCreated:Put",
