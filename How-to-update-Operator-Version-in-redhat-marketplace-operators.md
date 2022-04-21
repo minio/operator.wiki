@@ -4,3 +4,8 @@
 
 > Notice `minio-operator-rhmp` you have to match this in the `title`, in the `package` and before `clusterserviceversion.yaml`
 
+<img width="1840" alt="Screen Shot 2022-04-21 at 7 58 05 PM" src="https://user-images.githubusercontent.com/6667358/164569566-7ad1c7dc-9c3f-4e81-b955-af4365d25452.png">
+
+> Version has to match in the `title` and in the `path`, no need to put `v` but if you does, then do it in the `title` and in the `path`
+
+
