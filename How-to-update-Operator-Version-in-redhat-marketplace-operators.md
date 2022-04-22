@@ -8,4 +8,5 @@
 
 > Version has to match in the `title` and in the `path`, no need to put `v` but if you does, then do it in the `title` and in the `path`
 
+3. Make sure to have only one PR open at a time to avoid: https://github.com/redhat-openshift-ecosystem/certification-releases/blob/main/4.9/ga/troubleshooting.md#submission-validation
 
