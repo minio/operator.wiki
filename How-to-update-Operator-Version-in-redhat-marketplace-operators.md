@@ -10,3 +10,5 @@
 
 3. Make sure to have only one PR open at a time to avoid: https://github.com/redhat-openshift-ecosystem/certification-releases/blob/main/4.9/ga/troubleshooting.md#submission-validation
 
+<img width="1840" alt="Screen Shot 2022-04-21 at 8 07 38 PM" src="https://user-images.githubusercontent.com/6667358/164570238-0b177af3-6e90-4a19-b95a-f693396548eb.png">
+
