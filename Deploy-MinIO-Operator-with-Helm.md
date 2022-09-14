@@ -33,3 +33,16 @@ nodes:
   - role: worker
   - role: worker
 ```
+
+3. Deploy MinIO Operator with Helm:
+
+```sh
+helm repo add minio https://operator.min.io/
+```
+
+```sh
+helm install \
+  --namespace minio-operator \
+  --create-namespace \
+  minio-operator minio/operator
+```
