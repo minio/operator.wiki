@@ -132,3 +132,7 @@ eyJhbGciOiJSUzI1NiIsImtpZCI6Ik1kLS1RU1JLenZ2Mm9FWnhlM0ZTQXAtdXJzQS1ZM2EzdWlFX2do
 7. Create the tenant:
 
 <img width="1840" alt="Screen Shot 2022-09-14 at 12 30 22 PM" src="https://user-images.githubusercontent.com/6667358/190211045-07efb67e-c782-4bf5-892d-b34f45401375.png">
+
+8. Wait for tenant to be ready, couple of minutes:
+
+<img width="1840" alt="Screen Shot 2022-09-14 at 12 31 34 PM" src="https://user-images.githubusercontent.com/6667358/190211231-3e412394-090d-4647-8e3c-74ce9e471322.png">
