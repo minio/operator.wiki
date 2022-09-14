@@ -142,3 +142,9 @@ eyJhbGciOiJSUzI1NiIsImtpZCI6Ik1kLS1RU1JLenZ2Mm9FWnhlM0ZTQXAtdXJzQS1ZM2EzdWlFX2do
 <img width="1840" alt="Screen Shot 2022-09-14 at 12 33 45 PM" src="https://user-images.githubusercontent.com/6667358/190211716-61fbb970-2057-42da-abb5-e0403744d018.png">
 
 <img width="1840" alt="Screen Shot 2022-09-14 at 12 34 06 PM" src="https://user-images.githubusercontent.com/6667358/190211779-0e2a8ae8-5fe6-4307-b3f1-15016f35e310.png">
+
+10. Then you can go to console, create a bucket and put objects inside:
+
+<img width="1840" alt="Screen Shot 2022-09-14 at 12 34 43 PM" src="https://user-images.githubusercontent.com/6667358/190211886-a9a7d951-4395-4325-8066-ae4e90b9e2ad.png">
+
+<img width="1840" alt="Screen Shot 2022-09-14 at 12 35 11 PM" src="https://user-images.githubusercontent.com/6667358/190211992-a7fab550-7d52-4cc1-99ad-c0552120e092.png">
