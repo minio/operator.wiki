@@ -136,3 +136,9 @@ eyJhbGciOiJSUzI1NiIsImtpZCI6Ik1kLS1RU1JLenZ2Mm9FWnhlM0ZTQXAtdXJzQS1ZM2EzdWlFX2do
 8. Wait for tenant to be ready, couple of minutes:
 
 <img width="1840" alt="Screen Shot 2022-09-14 at 12 31 34 PM" src="https://user-images.githubusercontent.com/6667358/190211231-3e412394-090d-4647-8e3c-74ce9e471322.png">
+
+9. Once Tenant is ready will be green color:
+
+<img width="1840" alt="Screen Shot 2022-09-14 at 12 33 45 PM" src="https://user-images.githubusercontent.com/6667358/190211716-61fbb970-2057-42da-abb5-e0403744d018.png">
+
+<img width="1840" alt="Screen Shot 2022-09-14 at 12 34 06 PM" src="https://user-images.githubusercontent.com/6667358/190211779-0e2a8ae8-5fe6-4307-b3f1-15016f35e310.png">
