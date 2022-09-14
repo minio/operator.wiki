@@ -85,3 +85,8 @@ kubectl -n minio-operator  get secret console-sa-secret -o jsonpath="{.data.toke
 
 <img width="1840" alt="Screen Shot 2022-09-14 at 12 14 48 PM" src="https://user-images.githubusercontent.com/6667358/190207538-c4b7ee9b-308c-4830-b60f-af3eddc83918.png">
 
+4. Port-forward Operator so that you can access it via Web Browser:
+
+```sh
+kubectl --namespace minio-operator port-forward svc/console 9090:9090
+```
