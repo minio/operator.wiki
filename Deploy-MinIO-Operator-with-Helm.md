@@ -148,3 +148,35 @@ eyJhbGciOiJSUzI1NiIsImtpZCI6Ik1kLS1RU1JLenZ2Mm9FWnhlM0ZTQXAtdXJzQS1ZM2EzdWlFX2do
 <img width="1840" alt="Screen Shot 2022-09-14 at 12 34 43 PM" src="https://user-images.githubusercontent.com/6667358/190211886-a9a7d951-4395-4325-8066-ae4e90b9e2ad.png">
 
 <img width="1840" alt="Screen Shot 2022-09-14 at 12 35 11 PM" src="https://user-images.githubusercontent.com/6667358/190211992-a7fab550-7d52-4cc1-99ad-c0552120e092.png">
+
+
+### Additional Information:
+
+If you need to change a field like the `securityContext`, all you need to do is to change the values like this:
+
+```sh
+helm install \
+  --namespace minio-operator \
+  --create-namespace minio-operator minio/operator \
+  -f /path-to-the-repository/operator/helm/operator/values.yaml
+```
+
+Where `values.yaml` will change the default values from:
+
+```sh
+  securityContext:
+    runAsUser: 1000
+    runAsGroup: 1000
+    runAsNonRoot: true
+    fsGroup: 1000
+```
+
+To:
+
+```sh
+  securityContext:
+    runAsUser: 900
+    runAsGroup: 900
+    runAsNonRoot: true
+    fsGroup: 900
+```
