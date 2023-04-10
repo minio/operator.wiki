@@ -10,6 +10,4 @@ Describe the Operator's components
 
 MinIO Operator in general orchestrate the tenants by deploying `Operator Pod(s)` that control the flow in which Tenant is deployed and maintained.
 
-An `initContainer` and a `sidecar` container for MinIO to retrieve the `MINIO_ARGS` for the tenant and to monitor the configurations secret and update it locally as soon as it changes.
-
-Additional this sidecars will validate if root credentials are missing and if so, error out.
+An `initContainer` and a `sidecar` container for MinIO to retrieve the `MINIO_ARGS` for the tenant and to monitor the configurations secret and update it locally as soon as it changes. Additional this `sidecars` will validate if root credentials are missing and if so, error out.
