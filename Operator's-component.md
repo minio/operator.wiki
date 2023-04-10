@@ -8,6 +8,6 @@ Describe the Operator's components.
 
 ### Description:
 
-MinIO Operator orchestrates the tenant(s) by deploying `Operator Pod(s)` that control the flow in which a Tenant is deployed and maintained. A React UI is shown via `Console Pod` and allow end user to interact with the Operator to create, edit or delete a Tenant.
+`MinIO Operator` orchestrates the tenant(s) by deploying `Operator Pod(s)` that control the flow in which a Tenant is deployed and maintained. A React UI is shown via `Console Pod` and allow end user to interact with the Operator to create, edit or delete a Tenant.
 
 Inside a Tenant, an `initContainer` and a `sidecar` container are used by MinIO to retrieve the `MINIO_ARGS` for the tenant and to monitor the configurations secret and update it locally as soon as it changes. Additional this `sidecars` will validate if root credentials are missing and if so, error out. `MinIO Containers` will store Objects in `PVs` via `PVCs`.
