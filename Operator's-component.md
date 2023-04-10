@@ -1,6 +1,6 @@
 ### Objective:
 
-Describe the Operator's components
+Describe the Operator's components.
 
 ### Diagram:
 
