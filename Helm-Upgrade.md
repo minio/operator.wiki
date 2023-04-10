@@ -74,5 +74,4 @@ myminio   Initialized   13m
 $ k get tenant -n tenant-ns
 NAME      STATE         AGE
 myminio   Initialized   13m
-Cesars-MacBook-Pro:Downloads cniackz$ 
 ```
