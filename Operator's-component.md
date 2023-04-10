@@ -1,6 +1,6 @@
 ### Objective:
 
-To give a general overview of what the Operator does and its components deployed.
+To give a general overview of Operator's components.
 
 ### Diagram:
 
