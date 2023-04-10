@@ -1,1 +1,15 @@
+### Objective:
+
+Describe the Operator's components
+
+### Diagram:
+
 ![image](https://user-images.githubusercontent.com/6667358/231009022-8610673f-c1b8-4698-b744-7a4a2444d4ec.png)
+
+### Description:
+
+MinIO Operator in general orchestrate the tenants by deploying Pod(s) that control the flow in which Tenant is deployed and maintained.
+
+An `initContainer` and a `sidecar` container for MinIO to retrieve the `MINIO_ARGS` for the tenant and to monitor the configurations secret and update it locally as soon as it changes.
+
+Additional this sidecars will validate if root credentials are missing and if so, error out.
