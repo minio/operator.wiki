@@ -7,7 +7,6 @@ To document the upgrade under these characteristics:
 * KES with Vault as KMS solution
 * Initial KES Version: v0.18.0
 * Final Operator Version: 5.0.11
-* Final KES Version: minio/kes:2023-10-03T00-48-37Z
 
 ### Steps:
 
