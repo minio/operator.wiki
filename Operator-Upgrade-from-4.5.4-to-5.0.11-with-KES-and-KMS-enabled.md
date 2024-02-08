@@ -1,6 +1,6 @@
 ### Objective:
 
-To document the upgrade under these characteristics:
+To document the upgrade process of the Operator under these circumstances:
 
 * Method: Helm
 * Initial Operator Version: 4.5.4
