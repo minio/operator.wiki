@@ -9,3 +9,7 @@ To document the upgrade under these characteristics:
 * Final Operator Version: 5.0.11
 * Final KES Version: minio/kes:2023-10-03T00-48-37Z
 
+### Steps:
+
+1. Have Cluster with Initial Versions
+
