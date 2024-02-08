@@ -2,7 +2,7 @@
 
 To document the upgrade process of the Operator under these circumstances:
 
-* Method: Helm
+* Method: Helm or Kustomize
 * Initial Operator Version: 4.5.4
 * KES with Vault as KMS solution
 * Initial KES Version: v0.18.0
