@@ -1,6 +1,6 @@
 ### Steps:
 
-1. Create a cluster in kind
+1. Create a cluster in kind:
 
 ```shell
 createcluster
@@ -92,3 +92,5 @@ myminio-pool-0-1                 2/2     Running     0          11m
 myminio-pool-0-2                 2/2     Running     0          11m
 myminio-pool-0-3                 2/2     Running     0          11m
 ```
+
+<img width="1840" alt="Screenshot 2024-04-15 at 3 09 28 PM" src="https://github.com/minio/operator/assets/6667358/1c55c072-ca4d-4209-bf8a-a3c7e0318726">
