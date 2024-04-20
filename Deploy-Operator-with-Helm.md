@@ -29,3 +29,5 @@ myminio-pool-0-1   2/2     Running   0          35s
 myminio-pool-0-2   2/2     Running   0          35s
 myminio-pool-0-3   2/2     Running   0          35s
 ```
+
+<img width="1840" alt="Screenshot 2024-04-19 at 11 37 15 PM" src="https://github.com/minio/operator/assets/6667358/1c0fd57a-53e9-48c0-8df0-1026054a49ef">
