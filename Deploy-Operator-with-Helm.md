@@ -11,3 +11,10 @@ helm install \
      --create-namespace \
      minio-operator ./operator-5.0.14.tgz
 ```
+
+```shell
+helm install \
+  --namespace tenant-ns \
+  --create-namespace \
+  tenant-ns ./tenant-5.0.14.tgz
+```
