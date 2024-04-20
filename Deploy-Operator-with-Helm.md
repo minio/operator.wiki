@@ -18,3 +18,14 @@ helm install \
   --create-namespace \
   tenant-ns ./tenant-5.0.14.tgz
 ```
+
+3. Check pods and logs:
+
+```shell
+$ k get pods -n tenant-ns
+NAME               READY   STATUS    RESTARTS   AGE
+myminio-pool-0-0   2/2     Running   0          35s
+myminio-pool-0-1   2/2     Running   0          35s
+myminio-pool-0-2   2/2     Running   0          35s
+myminio-pool-0-3   2/2     Running   0          35s
+```
